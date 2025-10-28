@@ -1,0 +1,17 @@
+{% extends 'cliente/base.html' %}
+
+{% block body %}
+<h3 class='m-4'>Detalle de Atraccion</h3>
+<div class='card ms-4 me-4'>
+    <div class='card-body'>
+        <ul class="list-unstyled">
+            <li><strong>Nombre:</strong> {{cliente.nombre}}<li>
+            <li><strong>Tipo:</strong> {{ cliente.apellido }}</li>
+            <li><strong>Capacidad:</strong> {{ cliente.telefono }}</li>
+            <li><strong>Estado:</strong> ${{ cliente.correo }}</li>
+            <li><strong>Altura minima:</strong> {{ cliente.fecha_registro }}</li>
+        <ul>
+        <a href="{% url 'index' %}" class="btn btn-secondary">Volver</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,28 @@
+{% extends "cliente/base.html" %}
+
+{% block body %}
+<h3 class="m-4 text-center">Todas las atracciones</h3>
+
+{% if cliente %}
+<div class="row">
+    {% for cliente in cliente %}
+    <div class="col-md-4">
+        <div class="card bg-light mb-4">
+            <div class="card-body">
+                <h5 class="card-title">{{ cliente.nombre }}</h5>
+                <p class="card-text">Tipo: {{ cliente.apellido }}</p>
+                <p class="card-text">Capacidad: {{ cliente.correo }}</p>
+                <!-- Botón para eliminar -->
+                <a href="{% url 'delete' cliente.id %}" class="btn btn-danger"
+                   onclick="return confirm('¿Seguro que quieres eliminar esta atraccion?');">
+                   Eliminar
+                </a>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="text-center">No hay atracciones disponibles.</p>
+{% endif %}
+{% endblock %}
